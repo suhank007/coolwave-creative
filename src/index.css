@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #080808;
+    color: white;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { background: #FF6B00; border-radius: 2px; }
+}
+
+/* Grain texture overlay */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9998;
+  animation: grain-shift 0.4s steps(1) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-5%, -10%); }
+  30%  { transform: translate(7%, -25%); }
+  50%  { transform: translate(-15%, 10%); }
+  70%  { transform: translate(0%, 15%); }
+  90%  { transform: translate(-10%, 10%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* City 3D perspective grid */
+.city-grid {
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+/* Heat shimmer */
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.05); }
+}
+
+/* Snowflake drift */
+@keyframes snow-drift {
+  0%   { transform: translateY(-10px) translateX(0px) rotate(0deg); }
+  33%  { transform: translateY(33vh) translateX(15px) rotate(120deg); }
+  66%  { transform: translateY(66vh) translateX(-10px) rotate(240deg); }
+  100% { transform: translateY(100vh) translateX(5px) rotate(360deg); }
+}
+
+/* Fan spin utilities */
+.fan-spin-slow { animation: spin 2.5s linear infinite; }
+.fan-spin-med  { animation: spin 0.9s linear infinite; }
+.fan-spin-fast { animation: spin 0.35s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Pulse glow */
+@keyframes heat-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 0, 0.4); }
+  50%       { box-shadow: 0 0 60px rgba(255, 107, 0, 0.8); }
+}
+@keyframes cool-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+  50%       { box-shadow: 0 0 60px rgba(0, 212, 255, 0.8); }
+}
